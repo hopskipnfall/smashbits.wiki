@@ -12,7 +12,11 @@ This starts the React app on port 3000. It automatically knows to look for the s
 ## Server
 `node --inspect-brk /usr/bin/serverless offline start`
 
-This lets you debug with chrome://inspect -> DevTools for Node. It’ll wait for you to open dev tools to actually start the server, which will be on port 3001, and will automatically insert a breakpoint on the first line. The server code gets compiled by Webpack, which you can find in DevTools by Ctrl + P'ing for `server/.webpack/service/index.js`.
+This lets you debug with chrome://inspect -> DevTools for Node. It’ll wait for you to open dev tools to actually start the server, which will be on port 3001, and will automatically insert a breakpoint on the first line. The server code gets compiled by Webpack, which you can find in DevTools by Ctrl + P'ing for `server/.webpack/service/index.js`. (Sometimes it's not indexed, in which case, just put a `breakpoint;` statement somewhere in the codepath and it should hit that.)
+
+We currently have an issue in which Mongo can get overwhelmed with too many simultaneous connections; this stems from serverless-offline treating every request like a fresh start of the serverless function, which doesn't match prod behavior. This means that every local request starts a new Mongo connection and doesn't clean up the old ones until they naturally expire. The problem is particularly acute when combined with client hot reloading, which means that every time you save a client change, the React tab reloads and another serverless request is made (and hence another Mongo connection established). If we get to 100 concurrent DB connections, Mongo will refuse all further requests for a bit. To get around this, there are two options:
+  * Change the `USE_FAKE_CLIENT` flag in `client/src/api_client.js` to `true`, which intercepts remote calls and responds with fake test data. You can do this while developing on the client, and then set it back to `false` for some brief end-to-end validation.
+  * Pass the `--skipCacheInvalidation` flag when starting serverless-offline, which causes it to reuse the Node cache on subsequent requests, but may or may not disable hot reloading (see [here](https://forum.serverless.com/t/reusing-database-connections-node-js/3800/8)).
 
 We recommend [Advanced REST Client](https://chrome.google.com/webstore/detail/advanced-rest-client/hgmloofddffdnphfgcellkdfbfbjeloo?hl=en-US) for issuing requests to the server for development.
 
