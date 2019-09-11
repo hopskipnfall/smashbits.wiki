@@ -1,6 +1,8 @@
 # Bookkeeping
 Serverless console: https://platform.serverless.com/services/jimmyfnugent/smashbits/dev
+
 Serverless function: https://platform.serverless.com/services/jimmyfnugent/smashbits/dev?serviceShareToken=e0d9d24500e91b4209131d7c442d48ce8266e2c69218ba12a4003c3bde11d78e
+
 MongoDB Atlas console: https://cloud.mongodb.com
 
 # Local development
