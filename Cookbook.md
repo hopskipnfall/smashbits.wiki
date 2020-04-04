@@ -12,7 +12,7 @@ MongoDB Atlas console: https://cloud.mongodb.com
 This starts the React app on port 3000. It automatically knows to look for the server on port 3001 if it’s a local run.
 
 ## Server
-`node --inspect-brk /usr/bin/serverless offline start`
+`node --inspect-brk serverless offline start`
 
 This lets you debug with chrome://inspect -> DevTools for Node. It’ll wait for you to open dev tools to actually start the server, which will be on port 3001, and will automatically insert a breakpoint on the first line. The server code gets compiled by Webpack, which you can find in DevTools by Ctrl + P'ing for `server/.webpack/service/index.js`. (Sometimes it's not indexed, in which case, just put a `breakpoint;` statement somewhere in the codepath and it should hit that.)
 
