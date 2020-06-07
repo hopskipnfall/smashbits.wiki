@@ -9,7 +9,13 @@ MongoDB Atlas console: https://cloud.mongodb.com
 ## Client
 `npm run start`
 
-This starts the React app on port 3000. It automatically knows to look for the server on port 3001 if it’s a local run.
+This starts the React app on port 8080. It automatically knows to look for the server on port 3001 if it’s a local run.
+
+You can tell the client to use fake data instead of hitting the local server by changing the `USE_FAKE_API_CLIENT` flag in `client/.env`. Unfortunately, even a local dev server currently needs to hit the actual test Mongo instance (more on that below), so to avoid hitting our QPS threshhold, using fake data might be a good idea if it doesn't get in your way. FYI, you might want to tell git to ignore changes to the `.env` file:
+
+`git update-index --skip-worktree client/.env`
+
+You can always undo this with `git update-index --no-skip-worktree client/.env`.
 
 ## Server
 `node --inspect-brk ./node_modules/serverless offline start`
