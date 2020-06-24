@@ -35,3 +35,6 @@ Currently we have local builds editing the deployed `test` Mongo database, thoug
 > cat server/secret/config.dev.yml
 storeUri: mongodb+srv://$USER:$PASSWORD@$MONGO_URI
 ```
+
+## Linting
+We're using [ESLint](https://eslint.org/docs/user-guide/getting-started) for our linting and formatting. The server and client each have their own .eslintrc (because they're different npm projects), which define our code styling rules. If you're using VSCode, we recommend installing the ESLint [plugin](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint) and setting it to format on save. You can also run it as a CLI from `server/` or `client/` with `npx eslint`, or add a `--fix` flag to have it automatically do some formatting.
