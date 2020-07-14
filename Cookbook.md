@@ -17,6 +17,24 @@ You can tell the client to use fake data instead of hitting the local server by 
 
 You can always undo this with `git update-index --no-skip-worktree client/.env`.
 
+### Debugging
+We recommend using VSCode, which, in addition to being a nice code editor, also has some good debugging tools for TypeScript. (Without these, you'll be left debugging the generated JS in Chrome Debug Tools, which is fine but probably more annoying.) To do this, follow [these](https://code.visualstudio.com/docs/typescript/typescript-debugging#_clientside-debugging) instructions. Here's a sample `launch.json`:
+
+```json
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "chrome",
+      "request": "launch",
+      "name": "Launch Chrome against localhost",
+      "url": "http://localhost:8080",
+      "webRoot": "${workspaceFolder}/client"
+    }
+  ]
+}
+```
+
 ## Server
 `node --inspect-brk ./node_modules/serverless offline start`
 
