@@ -1,7 +1,4 @@
-- Home
-
-- Cookbook
-
+- [Home](https://github.com/hopskipnfall/smashbits/wiki)
+- [Cookbook](https://github.com/hopskipnfall/smashbits/wiki/Cookbook)
 - Design
-
     - OAuth
