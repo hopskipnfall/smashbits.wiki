@@ -36,7 +36,7 @@ We recommend using VSCode, which, in addition to being a nice code editor, also 
 ```
 
 ## Server
-`node --inspect-brk ./node_modules/serverless offline start`
+`npm run debug`
 
 This lets you debug with chrome://inspect -> DevTools for Node. It’ll wait for you to open dev tools to actually start the server, which will be on port 3001, and will automatically insert a breakpoint on the first line. The server code gets compiled by Webpack, which you can find in DevTools by Ctrl + P'ing for `server/.webpack/service/index.js`. (Sometimes it's not indexed, in which case, just put a `debugger;` statement somewhere in the codepath and it should hit that.)
 
