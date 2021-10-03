@@ -3,6 +3,8 @@ Serverless console: https://platform.serverless.com/services/jimmyfnugent/smashb
 
 Serverless function: https://platform.serverless.com/services/jimmyfnugent/smashbits/dev?serviceShareToken=e0d9d24500e91b4209131d7c442d48ce8266e2c69218ba12a4003c3bde11d78e
 
+AWS Lambda: https://console.aws.amazon.com/lambda/home?region=us-east-1#/functions
+
 MongoDB Atlas console: https://cloud.mongodb.com
 
 # Local development
@@ -46,7 +48,12 @@ We currently have an issue in which Mongo can get overwhelmed with too many simu
 
 We recommend [Advanced REST Client](https://chrome.google.com/webstore/detail/advanced-rest-client/hgmloofddffdnphfgcellkdfbfbjeloo?hl=en-US) for issuing requests to the server for development.
 
+### Deploying
+We have two Serverless stages: `dev` and `prod`. You can deploy to one with `serverless deploy --stage prod` (or `dev`, which is the default). The stages connect to different databases (see below). Any `prod` deploy will immediately be visible in the production app.
+
 ## Database
+There are two Mongo Atlas databases: `test` and `prod`. These correspond to the `dev` and `prod` stages of the Serverless apps, respectively.
+
 Currently we have local builds editing the deployed `test` Mongo database, though we're looking into a nicer way to play with a local Mongo instance (you're welcome to install mongodb locally yourself and try it). For the Serverless function to access MongoDB Atlas, you need an API key; ping TheNuge to get it. The Node code looks for the store URI for different stages (e.g. dev, prod) under `server/secret/config.$STAGE.yml`, e.g:
 
 ```
