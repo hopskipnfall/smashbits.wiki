@@ -62,7 +62,9 @@ We're using [ESLint](https://eslint.org/docs/user-guide/getting-started) for our
 # Environments & deploys
 
 ## Client
-We have AWS Amplify set up to import Github branches and automatically deploy them to new SmashBits subdomains. For example, if you open a PR on branch `my-cool-feature`, Amplify will deploy your client code to https://my-cool-feature.smashbits.dev (which will be password gated). Merging to `master` auto-deploys to https://smashbits.dev.
+We have AWS Amplify set up to import Github branches and automatically deploy them to new SmashBits subdomains. For example, if you open a PR on branch `my-cool-feature`, Amplify will deploy your client code to https://my-cool-feature.smashbits.dev (which will be password gated).
+
+We have two long-lived branches: `development` and `master`. Merging to `development` auto-deploys to https://development.smashbits.dev, and merging to `master` auto-deploys to https://smashbits.dev. **Individual PRs should be merged into `development` by default!** We do infrequent, manual merges to `master`.
 
 Some client behavior is controlled by Amplify "environment variables" (not to be confused with command-line environment variables). These are listed in `amplify.yml` and controlled from the Amplify console. They can be overridden on a per-branch basis.
 
